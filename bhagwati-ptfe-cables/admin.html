@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | Bhagwati PTFE Cables</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --ink: #172b3e;
+      --steel: #2563a6;
+      --steel-hover: #1e528a;
+      --mist: #edf3f7;
+      --line: #d8e1e8;
+      --soft: #f7fafc;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --red: #dc2626;
+      --amber: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--soft);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== LOGIN VIEW ==================== */
+    #login-view {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      background: linear-gradient(135deg, #0d1b2a 0%, #172b3e 100%);
+    }
+
+    .login-card {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      padding: 40px 35px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 24px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin: 0 auto 16px;
+    }
+
+    .login-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+
+    .login-form {
+      display: grid;
+      gap: 18px;
+      text-align: left;
+    }
+
+    .login-form label {
+      display: grid;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .login-form input {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Manrope', sans-serif;
+      outline: 0;
+      transition: border-color 0.2s;
+    }
+
+    .login-form input:focus {
+      border-color: var(--steel);
+      box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.12);
+    }
+
+    .login-btn {
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .login-btn:hover {
+      background: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .login-error {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      text-align: left;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .login-hint {
+      margin-top: 22px;
+      font-size: 11px;
+      color: #94a3b8;
+      font-family: 'DM Mono', monospace;
+      line-height: 1.5;
+    }
+
+    /* ==================== DASHBOARD VIEW ==================== */
+    #dashboard-view {
+      display: none;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .top-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-btn-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-btn-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .nav-btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    /* Dashboard Content */
+    .dashboard-container {
+      padding: 30px 5%;
+      flex-grow: 1;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: #fff;
+      padding: 22px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-info span {
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+    }
+
+    .stat-info h3 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: #fff;
+      padding: 16px 20px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      min-width: 260px;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      outline: 0;
+      font-size: 13px;
+      width: 100%;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-tab {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #64748b;
+      transition: all 0.2s;
+    }
+
+    .filter-tab.active,
+    .filter-tab:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Leads Table */
+    .table-card {
+      background: #fff;
+      border-radius: 0 0 8px 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      padding: 14px 18px;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #475569;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: #fafcff;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .status-new {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .status-replied {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .product-tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-action {
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      transition: all 0.15s;
+      width: max-content;
+    }
+
+    .btn-action:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+      border-color: #22c55e;
+    }
+
+    .btn-whatsapp:hover {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-reply {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-reply:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-delete {
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .btn-delete:hover {
+      background: #fee2e2;
+    }
+
+    /* Reply Modal */
+    .reply-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 27, 42, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .reply-modal.open {
+      display: flex;
+    }
+
+    .reply-box {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 600px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      animation: pop 0.25s ease;
+    }
+
+    .reply-header {
+      padding: 16px 22px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .reply-body {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .reply-body label {
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'DM Mono', monospace;
+      color: #475569;
+      display: grid;
+      gap: 6px;
+    }
+
+    .reply-body input,
+    .reply-body textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: 'Manrope', sans-serif;
+      outline: 0;
+    }
+
+    .reply-body textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .reply-footer {
+      padding: 14px 24px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. LOGIN SCREEN ==================== -->
+  <div id="login-view">
+    <div class="login-card">
+      <div class="brand-mark">B</div>
+      <h2 class="login-title">Admin Portal Login</h2>
+      <p class="login-subtitle">Bhagwati PTFE Cables • Leads & Enquiries</p>
+
+      <div class="login-error" id="loginError">
+        <i data-lucide="alert-circle" style="width: 16px; height: 16px;"></i>
+        <span id="loginErrorText">Incorrect Username or Password</span>
+      </div>
+
+      <form class="login-form" id="loginForm">
+        <label>
+          Username
+          <input required type="text" id="username" placeholder="admin" autofocus>
+        </label>
+        <label>
+          Password
+          <input required type="password" id="password" placeholder="••••••••">
+        </label>
+
+        <button type="submit" class="login-btn">
+          Sign In to Dashboard <i data-lucide="arrow-right" style="width: 16px;"></i>
+        </button>
+      </form>
+
+      <div class="login-hint">
+        Default Access: <strong>admin</strong> / <strong>admin123</strong><br>
+        (Can be customized in <code>app.py</code>)
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN DASHBOARD ==================== -->
+  <div id="dashboard-view">
+    <!-- Header -->
+    <header class="top-header">
+      <a href="/" class="header-brand">
+        <div class="brand-mark" style="width:32px; height:32px; font-size:16px; margin:0;">B</div>
+        <span>BHAGWATI PTFE CABLES <small style="font-size:10px; font-weight:400; opacity:0.8;">| Admin Portal</small></span>
+      </a>
+
+      <div class="header-actions">
+        <a href="/" class="nav-btn nav-btn-light" target="_blank">
+          <i data-lucide="external-link" style="width: 14px;"></i> View Website
+        </a>
+        <button onclick="exportToCSV()" class="nav-btn nav-btn-light">
+          <i data-lucide="download" style="width: 14px;"></i> Export to CSV
+        </button>
+        <button onclick="logoutAdmin()" class="nav-btn nav-btn-danger">
+          <i data-lucide="log-out" style="width: 14px;"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="dashboard-container">
+      
+      <!-- Stats Row -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>Total Enquiries</span>
+            <h3 id="statTotal">0</h3>
+          </div>
+          <div class="stat-icon" style="background: #e0f2fe; color: #0284c7;">
+            <i data-lucide="inbox"></i>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>New (Pending Reply)</span>
+            <h3 id="statNew" style="color: #d97706;">0</h3>
+          </div>
+          <div class="stat-icon" style="background: #fef3c7; color: #d97706;">
+            <i data-lucide="clock"></i>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>Replied / Completed</span>
+            <h3 id="statReplied" style="color: #16a34a;">0</h3>
+          </div>
+          <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">
+            <i data-lucide="check-circle-2"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <i data-lucide="search" style="width: 15px; color: #94a3b8;"></i>
+          <input type="text" id="searchInput" placeholder="Search by name, company, email, phone..." oninput="filterLeads()">
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="setFilter('all', this)">All Leads</button>
+          <button class="filter-tab" onclick="setFilter('new', this)">New</button>
+          <button class="filter-tab" onclick="setFilter('replied', this)">Replied</button>
+          <button onclick="loadLeads()" class="nav-btn nav-btn-light" style="color: var(--navy); border-color: var(--border);">
+            <i data-lucide="rotate-cw" style="width: 13px;"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Table Card -->
+      <div class="table-card">
+        <table id="leadsTable">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Customer & Company</th>
+              <th>Contact Details</th>
+              <th>Product Requested</th>
+              <th>Customer Message</th>
+              <th>Status</th>
+              <th>Quick Actions & Reply</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+
+        <!-- Empty state -->
+        <div id="emptyState" style="text-align: center; padding: 60px 20px; display: none;">
+          <i data-lucide="folder-open" style="width: 44px; height: 44px; color: #94a3b8; margin-bottom: 12px;"></i>
+          <h4 style="color: var(--navy); margin-bottom: 6px;">No Customer Leads Found</h4>
+          <p style="font-size: 13px; color: #64748b;">Customer inquiries submitted from your website will appear here in real-time.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== 3. REPLY MODAL ==================== -->
+  <div class="reply-modal" id="replyModal">
+    <div class="reply-box">
+      <div class="reply-header">
+        <h4 style="font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+          <i data-lucide="send" style="width: 16px;"></i> Send Reply to Customer
+        </h4>
+        <button onclick="closeReplyModal()" style="background: none; border: 0; color: #fff; cursor: pointer; font-size: 20px;">&times;</button>
+      </div>
+
+      <div class="reply-body">
+        <label>
+          To (Customer Email)
+          <input type="email" id="replyToEmail" readonly>
+        </label>
+        <label>
+          Subject
+          <input type="text" id="replySubject" value="Quotation & Information - Bhagwati PTFE Cables">
+        </label>
+        <label>
+          Reply Message
+          <textarea id="replyMessageText" placeholder="Type your response or quotation details here..."></textarea>
+        </label>
+      </div>
+
+      <div class="reply-footer">
+        <button onclick="closeReplyModal()" class="btn-action" style="padding: 8px 14px;">Cancel</button>
+        <button onclick="sendDirectEmailReply()" class="btn-action btn-reply" style="padding: 8px 16px;">
+          <i data-lucide="mail" style="width: 14px;"></i> Open in Email Client
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    let allLeads = [];
+    let currentFilter = 'all';
+    let activeReplyIndex = null;
+
+    // Refresh Lucide Icons
+    function updateIcons() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Check login state on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const isAuth = sessionStorage.getItem('bhagwati_admin_auth') === 'true';
+      if (isAuth) {
+        showDashboard();
+      } else {
+        showLogin();
+      }
+    });
+
+    // Login Submission
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      const errEl = document.getElementById('loginError');
+
+      // Default Admin Credentials (can also authenticate with server)
+      if (u === 'admin' && p === 'admin123') {
+        errEl.style.display = 'none';
+        sessionStorage.setItem('bhagwati_admin_auth', 'true');
+        showDashboard();
+      } else {
+        errEl.style.display = 'flex';
+        updateIcons();
+      }
+    });
+
+    function showLogin() {
+      document.getElementById('login-view').style.display = 'flex';
+      document.getElementById('dashboard-view').style.display = 'none';
+      updateIcons();
+    }
+
+    function showDashboard() {
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('dashboard-view').style.display = 'flex';
+      loadLeads();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('bhagwati_admin_auth');
+      showLogin();
+    }
+
+    // Load leads from server or localStorage
+    async function loadLeads() {
+      let leads = [];
+
+      // 1. Try server API
+      try {
+        const res = await fetch('/api/enquiries');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) leads = data;
+        }
+      } catch (err) {}
+
+      // 2. Merge with localStorage
+      const local = JSON.parse(localStorage.getItem('bhagwati_enquiries') || '[]');
+      if (leads.length === 0) {
+        leads = local;
+      } else if (local.length > 0) {
+        local.forEach(item => {
+          const exists = leads.some(x => x.email === item.email && x.phone === item.phone && x.message === item.message);
+          if (!exists) leads.push(item);
+        });
+      }
+
+      // Default status to 'new' if not present
+      leads.forEach(item => {
+        if (!item.status) item.status = 'new';
+      });
+
+      allLeads = leads.slice().reverse();
+      renderStats();
+      filterLeads();
+    }
+
+    function renderStats() {
+      const total = allLeads.length;
+      const newCount = allLeads.filter(x => x.status === 'new').length;
+      const repliedCount = allLeads.filter(x => x.status === 'replied').length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statNew').textContent = newCount;
+      document.getElementById('statReplied').textContent = repliedCount;
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      filterLeads();
+    }
+
+    function filterLeads() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      
+      const filtered = allLeads.filter(item => {
+        // Filter by tab
+        if (currentFilter === 'new' && item.status !== 'new') return false;
+        if (currentFilter === 'replied' && item.status !== 'replied') return false;
+
+        // Search text
+        if (q) {
+          const matchName = (item.name || '').toLowerCase().includes(q);
+          const matchCompany = (item.company || '').toLowerCase().includes(q);
+          const matchEmail = (item.email || '').toLowerCase().includes(q);
+          const matchPhone = (item.phone || '').toLowerCase().includes(q);
+          const matchProduct = (item.product || '').toLowerCase().includes(q);
+          const matchMsg = (item.message || '').toLowerCase().includes(q);
+          return matchName || matchCompany || matchEmail || matchPhone || matchProduct || matchMsg;
+        }
+        return true;
+      });
+
+      renderTable(filtered);
+    }
+
+    function renderTable(leads) {
+      const tbody = document.getElementById('leadsTableBody');
+      const empty = document.getElementById('emptyState');
+      const table = document.getElementById('leadsTable');
+
+      if (leads.length === 0) {
+        tbody.innerHTML = '';
+        table.style.display = 'none';
+        empty.style.display = 'block';
+        updateIcons();
+        return;
+      }
+
+      table.style.display = 'table';
+      empty.style.display = 'none';
+      tbody.innerHTML = '';
+
+      leads.forEach((item, index) => {
+        const dateStr = item.server_received_at || item.timestamp || '';
+        const formattedDate = dateStr ? new Date(dateStr).toLocaleDateString() + ' ' + new Date(dateStr).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : 'N/A';
+        const cleanPhone = (item.phone || '').replace(/[^0-9]/g, '');
+        const isReplied = item.status === 'replied';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-family:'DM Mono', monospace; font-size:11px; color:#64748b; white-space:nowrap;">
+            ${formattedDate}
+          </td>
+          <td>
+            <strong style="color:var(--navy); font-size:14px;">${escapeHtml(item.name || 'Unnamed')}</strong>
+            <div style="font-size:12px; color:#64748b; margin-top:2px;">${escapeHtml(item.company || 'Direct Client')}</div>
+          </td>
+          <td>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              ${item.phone ? `<a href="tel:${escapeHtml(item.phone)}" style="color:var(--steel); text-decoration:none; font-weight:600;">📞 ${escapeHtml(item.phone)}</a>` : ''}
+              ${item.email ? `<a href="mailto:${escapeHtml(item.email)}" style="color:#475569; text-decoration:none; font-size:12px;">✉ ${escapeHtml(item.email)}</a>` : ''}
+            </div>
+          </td>
+          <td>
+            <span class="product-tag">${escapeHtml(item.product || 'General Enquiry')}</span>
+          </td>
+          <td style="max-width:280px; line-height:1.5; color:#334155; font-size:12px;">
+            ${escapeHtml(item.message || '-')}
+          </td>
+          <td>
+            <button onclick="toggleStatus(${index})" class="status-badge ${isReplied ? 'status-replied' : 'status-new'}" title="Click to toggle status">
+              <i data-lucide="${isReplied ? 'check' : 'clock'}" style="width:12px; height:12px;"></i>
+              ${isReplied ? 'Replied' : 'New'}
+            </button>
+          </td>
+          <td>
+            <div class="action-group">
+              ${cleanPhone ? `
+                <a href="https://wa.me/91${cleanPhone}?text=Hello%20${encodeURIComponent(item.name || '')}%2C%20thank%20you%20for%20contacting%20Bhagwati%20PTFE%20Cables%20regarding%20${encodeURIComponent(item.product || 'wires')}.%20How%20can%20we%20assist%20you%3F" target="_blank" class="btn-action btn-whatsapp" onclick="markAsReplied(${index})">
+                  <i data-lucide="message-circle" style="width:13px;"></i> WhatsApp Reply
+                </a>
+              ` : ''}
+              ${item.email ? `
+                <button onclick="openReplyModal(${index})" class="btn-action btn-reply">
+                  <i data-lucide="mail" style="width:13px;"></i> Email Reply
+                </button>
+              ` : ''}
+              <button onclick="deleteLead(${index})" class="btn-action btn-delete">
+                <i data-lucide="trash-2" style="width:12px;"></i> Delete
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updateIcons();
+    }
+
+    function toggleStatus(index) {
+      if (allLeads[index]) {
+        allLeads[index].status = allLeads[index].status === 'replied' ? 'new' : 'replied';
+        saveLeadsToStorage();
+        renderStats();
+        filterLeads();
+      }
+    }
+
+    function markAsReplied(index) {
+      if (allLeads[index]) {
+        allLeads[index].status = 'replied';
+        saveLeadsToStorage();
+        renderStats();
+        filterLeads();
+      }
+    }
+
+    function deleteLead(index) {
+      if (confirm('Are you sure you want to delete this enquiry?')) {
+        allLeads.splice(index, 1);
+        saveLeadsToStorage();
+        renderStats();
+        filterLeads();
+      }
+    }
+
+    function saveLeadsToStorage() {
+      localStorage.setItem('bhagwati_enquiries', JSON.stringify(allLeads.slice().reverse()));
+    }
+
+    // Reply Modal
+    function openReplyModal(index) {
+      activeReplyIndex = index;
+      const lead = allLeads[index];
+      if (!lead) return;
+
+      document.getElementById('replyToEmail').value = lead.email || '';
+      document.getElementById('replySubject').value = `Quotation regarding ${lead.product || 'PTFE Cables'} - Bhagwati PTFE Cables`;
+      document.getElementById('replyMessageText').value = `Dear ${lead.name || 'Sir/Madam'},\n\nThank you for reaching out to Bhagwati PTFE Cables regarding ${lead.product || 'our cable solutions'}.\n\nIn response to your requirement:\n"${lead.message || ''}"\n\nPlease find our details below...\n\nBest Regards,\nBhagwati PTFE Cables\nMeerut, UP, India\nPhone: +91 8619245453\nEmail: bhagwatiptfecables@gmail.com`;
+
+      document.getElementById('replyModal').classList.add('open');
+      updateIcons();
+    }
+
+    function closeReplyModal() {
+      document.getElementById('replyModal').classList.remove('open');
+      activeReplyIndex = null;
+    }
+
+    function sendDirectEmailReply() {
+      const email = document.getElementById('replyToEmail').value;
+      const subject = encodeURIComponent(document.getElementById('replySubject').value);
+      const body = encodeURIComponent(document.getElementById('replyMessageText').value);
+
+      if (activeReplyIndex !== null) {
+        markAsReplied(activeReplyIndex);
+      }
+
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      closeReplyModal();
+    }
+
+    // Export Leads to CSV
+    function exportToCSV() {
+      if (!allLeads.length) {
+        alert('No enquiries to export.');
+        return;
+      }
+
+      const headers = ['Date', 'Name', 'Company', 'Email', 'Phone', 'Product', 'Message', 'Status'];
+      const rows = allLeads.map(e => [
+        `"${(e.server_received_at || e.timestamp || '').replace(/"/g, '""')}"`,
+        `"${(e.name || '').replace(/"/g, '""')}"`,
+        `"${(e.company || '').replace(/"/g, '""')}"`,
+        `"${(e.email || '').replace(/"/g, '""')}"`,
+        `"${(e.phone || '').replace(/"/g, '""')}"`,
+        `"${(e.product || '').replace(/"/g, '""')}"`,
+        `"${(e.message || '').replace(/"/g, '""')}"`,
+        `"${(e.status || 'new').replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `bhagwati_leads_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+      });
+    }
+
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReplyModal();
+    });
+  </script>
+</body>
+</html>

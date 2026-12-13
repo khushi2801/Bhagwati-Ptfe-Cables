@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: bhagwati-ptfe-cables
+    env: python
+    buildCommand: pip install --upgrade pip
+    startCommand: python app.py
+    envVars:
+      - key: PORT
+        value: 10000
+    plan: free
